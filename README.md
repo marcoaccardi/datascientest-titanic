@@ -32,12 +32,30 @@ pages/
   1_Exploration.py        # head/shape/describe + NA toggle
   2_DataVizualization.py  # 8 plots
   3_Modelling.py          # model picker + accuracy/confusion
-utils.py                  # cached load_data, preprocess, train_model
+utils.py                  # cached load_data, preprocess, load_model
+train_models.py           # offline training script (writes models/*.joblib)
+models/                   # serialized classifiers (joblib)
 .streamlit/config.toml    # theme + telemetry opt-out
 train.csv                 # Titanic dataset (Kaggle schema)
 requirements.txt          # pinned deps for Streamlit Cloud
 runtime.txt               # Python version pin for Streamlit Cloud
 ```
+
+## Retrain models
+
+The app loads pre-trained classifiers from `models/*.joblib` (no training
+at runtime). To regenerate them after a data or hyperparameter change:
+
+```bash
+uv run python train_models.py
+```
+
+Outputs (with accuracies):
+- `models/random_forest.joblib` (~2.3 MB)
+- `models/svc.joblib` (~41 KB)
+- `models/logistic_regression.joblib` (~1.3 KB)
+
+Commit the updated artifacts so Streamlit Cloud picks them up on next push.
 
 ## Deploy on Streamlit Community Cloud
 

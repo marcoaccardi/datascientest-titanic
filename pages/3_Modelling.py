@@ -1,6 +1,6 @@
 import streamlit as st
 
-from utils import get_score, load_data, preprocess, train_model
+from utils import get_score, load_data, load_model, preprocess
 
 st.set_page_config(page_title="Modelling", page_icon="🤖")
 
@@ -13,8 +13,8 @@ choice = ["Random Forest", "SVC", "Logistic Regression"]
 option = st.selectbox("Choice of the model", choice)
 st.write("The chosen model is :", option)
 
-with st.spinner(f"Training {option}..."):
-    clf = train_model(option)
+with st.spinner(f"Loading {option}..."):
+    clf = load_model(option)
 
 display = st.radio("What do you want to show ?", ("Accuracy", "Confusion matrix"))
 result = get_score(clf, display, X_test, y_test)
