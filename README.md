@@ -1,5 +1,9 @@
 # Titanic — Streamlit binary classification
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://datascientest-titanic-jskyvkxaser6zby2xp64z3.streamlit.app/)
+
+**Live app:** <https://datascientest-titanic-jskyvkxaser6zby2xp64z3.streamlit.app/>
+
 Interactive Streamlit app walking through a Titanic survival prediction project:
 exploration → data viz → modelling.
 
